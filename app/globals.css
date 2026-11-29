@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-sage-pale: var(--sage-pale);
+  --color-cedar: var(--cedar);
+  --color-forest: var(--forest);
+  --color-sage: var(--sage);
+  --color-rain: var(--rain);
+  --color-earth: var(--earth);
+  --color-paper-border: var(--paper-border);
+  --color-ink: var(--ink);
+
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-border: var(--paper-border);
+  --color-ring: var(--forest);
+  --color-primary: var(--cedar);
+  --color-primary-foreground: var(--paper);
+  --color-muted: var(--sage-pale);
+  --color-muted-foreground: var(--forest);
+  --color-accent: var(--sage-pale);
+  --color-accent-foreground: var(--cedar);
+  --color-card: var(--sheet);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--sheet);
+  --color-popover-foreground: var(--ink);
+  --color-secondary: var(--sage-pale);
+  --color-secondary-foreground: var(--cedar);
+  --color-input: var(--paper-border);
+  --color-destructive: #8a3b2a;
+
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f3f1e8;
+  --sheet: #f8f7f0;
+  --sage-pale: #e5ebe3;
+  --cedar: #293b34;
+  --forest: #496b5b;
+  --sage: #849a87;
+  --rain: #a7bbb8;
+  --earth: #b98263;
+  --paper-border: #d7ded6;
+  --ink: #1f2d27;
+
+  --grain-opacity: 0.08;
+  --fibre-opacity: 0.35;
+
+  --radius: 2px;
+  --mount-shadow: drop-shadow(0 1px 1px rgb(52 64 56 / 0.14)) drop-shadow(0 10px 22px rgb(62 78 66 / 0.12));
+  --mount-shadow-lift: drop-shadow(0 2px 2px rgb(52 64 56 / 0.14)) drop-shadow(0 18px 32px rgb(62 78 66 / 0.16));
+}
+
+@layer base {
+  * {
+    @apply border-paper-border;
+  }
+  html {
+    background: var(--paper);
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-transparent font-sans text-ink;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--sage-pale);
+    color: var(--cedar);
+  }
+  :focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+}
+
+@layer components {
+  .label-mono {
+    @apply font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-forest;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 300ms ease;
+  }
+  .link-underline-grow {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 300ms ease;
+  }
+  .link-underline-grow:hover,
+  .link-underline-grow:focus-visible,
+  .group:hover .link-underline-grow {
+    background-size: 100% 1px;
+  }
+
+  .mount {
+    background: var(--sheet);
+    border: 1px solid var(--paper-border);
+    box-shadow: inset 0 1px 0 rgb(255 255 250 / 0.85);
+    filter: var(--mount-shadow);
+    transition:
+      transform 300ms ease,
+      filter 300ms ease;
+  }
+  .mount-hover:hover {
+    filter: var(--mount-shadow-lift);
+  }
+
+  .dotted-leader {
+    flex: 1 1 auto;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted var(--sage);
+    transform: translateY(-0.3em);
+  }
+
+  .placeholder-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 9px,
+      rgb(132 154 135 / 0.16) 9px 10px
+    );
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --mount-shadow: drop-shadow(0 1px 1px rgb(52 64 56 / 0.12)) drop-shadow(0 6px 12px rgb(62 78 66 / 0.1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
