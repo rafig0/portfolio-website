@@ -37,8 +37,8 @@ export function SelectedWork() {
   return (
     <Shell id="work" waypoint="01" label={home.selectedWorkLabel} heading={home.selectedWorkHeading}>
       <ol>
-        {projects.map((project, i) => (
-          <WorkRow key={project.slug} project={project} index={i} />
+        {projects.map((project) => (
+          <WorkRow key={project.slug} project={project} />
         ))}
       </ol>
     </Shell>
@@ -77,7 +77,7 @@ export function Certifications() {
       <Reveal className="mb-6">
         <SectionLabel index="03" label={home.certificationsLabel} />
         <h2 id="certs-heading" className="sr-only">
-          {home.certificationsLabel}
+          {home.certificationsHeading}
         </h2>
       </Reveal>
       <ul className="flex flex-wrap gap-4">
@@ -106,6 +106,7 @@ export function Closing() {
           <h2 id="closing-heading" className="max-w-3xl text-balance font-serif text-4xl leading-[1.05] text-cedar md:text-6xl">
             {home.closingHeading}
           </h2>
+          <p className="max-w-3xl text-pretty text-xl leading-relaxed text-ink">{home.closingSubtext}</p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <SayHelloButton className="group inline-flex items-center gap-3 bg-cedar px-6 py-3.5 font-mono text-[13px] uppercase tracking-[0.14em] text-paper transition-colors hover:bg-forest">

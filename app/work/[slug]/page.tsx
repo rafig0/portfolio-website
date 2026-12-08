@@ -53,24 +53,35 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               {p}
             </p>
           ))}
+          {project.resultChips && (
+            <div className="flex flex-col items-start gap-2">
+              <ul className="flex flex-wrap gap-2">
+                {project.resultChips.map((chip) => (
+                  <li key={chip} className="border border-forest/45 px-2.5 py-1.5 font-mono text-sm text-forest">
+                    {chip}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
-        <dl className="relative grid gap-5 border-t border-cedar/40 pt-5 sm:grid-cols-3 lg:col-span-12">
+        <dl className="relative grid gap-6 border-t border-cedar/40 pt-6 sm:grid-cols-3 lg:col-span-12">
           {project.role && (
-            <div className="flex flex-col gap-2">
-              <dt className="label-mono">{caseStudyLabels.role}</dt>
+            <div className="flex flex-col gap-3">
+              <dt className="label-mono text-base">{caseStudyLabels.role}</dt>
               <dd className="text-base text-cedar">{project.role}</dd>
             </div>
           )}
-          <div className="flex flex-col gap-2">
-            <dt className="label-mono">{caseStudyLabels.stack}</dt>
-            <dd className="font-mono text-[13px] leading-relaxed text-cedar">{project.stack.join(' / ')}</dd>
+          <div className="flex flex-col gap-3">
+            <dt className="label-mono text-base">{caseStudyLabels.stack}</dt>
+            <dd className="font-mono text-base leading-relaxed text-cedar">{project.stack.join(' / ')}</dd>
           </div>
           {project.github && (
-            <div className="flex flex-col gap-2">
-              <dt className="label-mono">Source</dt>
+            <div className="flex flex-col gap-3">
+              <dt className="label-mono text-base">Source</dt>
               <dd>
-                <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-cedar">
+                <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-base text-cedar">
                   <GithubIcon size={16} />
                   <span className="link-underline">{caseStudyLabels.github}</span>
                 </a>

@@ -81,7 +81,7 @@ export function CaseSection({ section, index }: { section: Section; index: numbe
             <h2 className="font-serif text-3xl text-cedar md:text-4xl">{section.title}</h2>
             <Figure />
             {section.caption && (
-              <figcaption className="max-w-2xl border-t border-paper-border pt-4 font-mono text-[13px] leading-relaxed text-cedar">
+              <figcaption className="max-w-2xl border-t border-paper-border pt-4 font-mono text-base leading-relaxed text-cedar">
                 {section.caption}
               </figcaption>
             )}

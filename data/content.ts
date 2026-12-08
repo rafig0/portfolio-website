@@ -44,6 +44,7 @@ export type Project = {
   categoryLabel: string
   description: string
   tags: string[]
+  resultChips?: string[]
   role?: string
   dates?: string
   stack: string[]
@@ -54,11 +55,10 @@ export type Project = {
 
 export const site = {
   name: 'Siddhanth Panikar',
-  title: 'Siddhanth Panikar — Portfolio',
+  title: 'Siddhanth Panikar | AI/ML student: models, systems, embedded',
   description:
-    'Siddhanth Panikar is a Computer Science (AI & ML) student in Pune, India, studying how language models behave and building the systems and hardware they run on.',
+    'Siddhanth Panikar is a Computer Science (AI & ML) student in Pune who studies language-model behavior and builds networked systems and embedded hardware. Projects include a mechanistic study of refusal in Qwen2.5-1.5B and a peer-assisted software distribution system at Accops.',
   coordinates: '18.52°N 73.86°E',
-  entry: 'Entry / Nov 2026',
   location: 'Pune, India',
 }
 
@@ -81,7 +81,7 @@ export const nav = [
 ]
 
 export const home = {
-  eyebrow: ['Portfolio', 'Pune, India', 'AI & ML student'],
+  eyebrow: ['Machine Learning and AI research', 'Python', 'Linux', 'AI & ML student'],
   headlineLines: [
     'I take things apart to see',
     'how they work: language models,',
@@ -91,15 +91,18 @@ export const home = {
     "I'm Siddhanth, a Computer Science (AI & ML) student. I study how models behave, and I build the systems and hardware they run on.",
   primaryCta: { label: 'See the work', href: '/work' },
   secondaryCta: { label: 'GitHub', href: 'https://github.com/rafig0' },
-  illustrationCaption: 'Botanical illustration',
-  illustrationSubcaption: 'Fern and moss',
+  illustrationCaption: '',
+  illustrationSubcaption: '',
   selectedWorkLabel: 'Selected work',
-  selectedWorkHeading: 'Five projects',
-  experienceLabel: 'Ledger',
+  selectedWorkHeading: 'Five projects across ML research, systems and embedded',
+  experienceLabel: 'Experience',
   experienceHeading: 'Experience',
   certificationsLabel: 'Certifications',
-  closingLabel: 'Correspondence',
-  closingHeading: 'Working on something in this space?',
+  certificationsHeading: 'Certifications',
+  closingLabel: 'Contact',
+  closingHeading: 'Building something that needs a model, a server or a circuit?',
+  closingSubtext:
+    "I'm open to internships and research collaborations in AI/ML, embedded systems and infrastructure.",
   closingCta: 'Say hello',
 }
 
@@ -108,7 +111,8 @@ export const experience = [
     date: 'Jun 2026 – Jul 2026',
     title: 'Software Engineering Intern',
     org: 'Accops Systems Pvt. Ltd., Pune',
-    detail: '',
+    detail:
+      'Redesigned package delivery as a subnet-local Master/Follower system and deployed a four-service Docker stack to a production server.',
   },
   {
     date: '2023 – Present',
@@ -121,7 +125,7 @@ export const experience = [
     date: '2023 – Present',
     title: 'B.Tech, Computer Science Engineering (AI & ML)',
     org: 'Pimpri Chinchwad University, Pune',
-    detail: '',
+    detail: 'Coursework: AI & Machine Learning, Database Management Systems, Cybersecurity & Cyber Law.',
   },
 ]
 
@@ -129,6 +133,7 @@ export const certifications = [
   { name: 'Red Hat System Administration I', issuer: 'RH124' },
   { name: 'Foundations of Cybersecurity', issuer: 'Google' },
   { name: 'Django Web Framework', issuer: 'Meta' },
+  { name: 'DevOps Mastery Specialization', issuer: 'KodeKloud' },
 ]
 
 export const workIndex = {
@@ -158,7 +163,7 @@ export const caseStudyLabels = {
 
 export const about = {
   label: 'About',
-  heading: 'A short entry on the author',
+  heading: 'About Siddhanth Panikar',
   education: {
     label: 'Education',
     title: 'B.Tech, Computer Science Engineering (AI & ML)',
@@ -174,18 +179,18 @@ export const about = {
   closing:
     'Independently designed and built embedded systems prototypes spanning healthcare monitoring and home automation using Arduino, ESP32, and Raspberry Pi.',
   photo: {
-    label: 'Photo: Siddhanth',
+    label: 'Portrait of Siddhanth Panikar',
     alt: 'Portrait of Siddhanth Panikar',
     aspect: '4 / 5',
     tilt: -1,
   } satisfies MountItem,
-  illustrationCaption: 'Botanical illustration',
-  illustrationSubcaption: 'Cedar sprig',
+  illustrationCaption: '',
+  illustrationSubcaption: '',
 }
 
 export const footer = {
-  colophon: 'Set in Newsreader, Source Sans 3 and IBM Plex Mono.',
-  note: 'A portfolio of projects and interests.',
+  colophon: 'Interested in model interpretability, privacy-preserving vision, and systems that run on real hardware.',
+  note: 'Language models, networked systems and embedded hardware.',
 }
 
 export const projects: Project[] = [
@@ -198,6 +203,7 @@ export const projects: Project[] = [
     description:
       'A mechanistic study of refusal behavior in Qwen2.5-1.5B-Instruct, comparing a hook ablation with a curated LoRA adapter.',
     tags: ['Python', 'Qwen2.5-1.5B', 'LoRA'],
+    resultChips: ['Harmful refusal 100% → 70% (hook ablation)', 'XSTest over-refusal 40% → 5% (LoRA)'],
     stack: ['Python', 'Qwen2.5-1.5B-Instruct', 'LoRA', 'Kaggle T4 GPU (fp16)'],
     github: 'https://github.com/rafig0/refusal-autopsy',
     summary: [
@@ -354,7 +360,7 @@ export const projects: Project[] = [
     stack: ['Python', 'MediaPipe Pose'],
     github: 'https://github.com/rafig0/privacy-preserving-fall-detection',
     summary: [
-      'Privacy-preserving fall detection for elderly care using MediaPipe Pose and skeletal keypoint analysis, without relying on facial recognition or stored video footage.',
+      'A privacy-oriented fall-detection prototype built with Python, OpenCV, and MediaPipe Pose. It mirrors live webcam frames, estimates pose landmarks, and overlays their connections without saving footage. The prototype demonstrates pose visualization; fall classification and alerts are not yet implemented.',
     ],
     sections: [
       {
@@ -367,10 +373,13 @@ export const projects: Project[] = [
         illustrative: true,
       },
       {
-        type: 'results-slot',
-        heading: 'Results',
-        body: 'Results will be documented here.',
-        editHint: 'Edit this slot in data/content.ts',
+        type: 'notes',
+        heading: 'Pose-processing pipeline',
+        items: [
+          'OpenCV captures and mirrors each webcam frame. MediaPipe Pose estimates 33 body landmarks, and their connections are drawn over the camera image.',
+          'The landmarks provide a compact input for activity analysis. This prototype stops at pose visualization; it does not analyze movement sequences, classify falls, or report detection accuracy.',
+          'Frames are processed in memory rather than saved. The skeleton-only view is illustrative; pose connections are overlaid on the camera feed.',
+        ],
       },
     ],
   },
@@ -386,7 +395,7 @@ export const projects: Project[] = [
     stack: ['ESP32', 'Load Cell', 'Arduino', 'LCD', 'Embedded C/C++'],
     github: 'https://github.com/rafig0/IV-bag-monitoring-and-alert-system',
     summary: [
-      'A weight-based monitor that tracks IV fluid level continuously and alerts staff before the bag runs out.',
+      'An ESP32-based monitor estimates remaining IV fluid from load-cell measurements, displays volume and percentage on an I2C LCD, and sounds a buzzer when the estimate reaches half of a 500 mL baseline. Its calibration and baseline are prototype values that need tuning for the specific setup.',
     ],
     sections: [
       {
@@ -402,14 +411,9 @@ export const projects: Project[] = [
         type: 'notes',
         heading: 'Project details',
         items: [
-          'Engineered a weight-based IV fluid monitoring system using ESP32 and a load cell, providing continuous real-time fluid level tracking with LCD readout.',
-          'Implemented threshold-triggered buzzer alerts to notify medical staff before depletion, removing dependency on manual observation in clinical environments.',
-        ],
-      },
-      {
-        type: 'mounts',
-        items: [
-          { label: 'Photo: IV bag rig', alt: 'Photo of the IV bag monitoring rig', aspect: '4 / 3', tilt: -1 },
+          'A strain-gauge load cell connects through an HX711 amplifier. At startup, the ESP32 tares the sensor, then averages ten readings and converts them to an estimated volume.',
+          'The 16x2 I2C LCD displays estimated millilitres and percentage. At or below 50%, the buzzer runs an initial pulse sequence and repeats after 30 seconds while the alert remains active.',
+          'The calibration factor, 500 mL baseline, and threshold are fixed prototype values that need tuning for the target sensor and bag. Alerts are local to the buzzer; Wi-Fi and MQTT notifications are not implemented.',
         ],
       },
     ],
@@ -421,11 +425,13 @@ export const projects: Project[] = [
     category: 'Systems',
     categoryLabel: 'Systems / Self-hosting',
     description:
-      'Decommissioned hardware repurposed as a home server for media, network storage and DNS filtering.',
-    tags: ['Ubuntu Server', 'Samba', 'Raspberry Pi'],
-    stack: ['Ubuntu Server LTS', 'Samba', 'Raspberry Pi', 'Linux'],
+      'A repurposed Dell laptop running headless Ubuntu Server for local media streaming, network storage, and remote administration.',
+    tags: ['Ubuntu Server', 'Jellyfin', 'Samba', 'SSH'],
+    stack: ['Ubuntu Server 24.04 LTS', 'Jellyfin', 'Samba', 'OpenSSH', 'Linux'],
     github: 'https://github.com/rafig0/ubuntu-homelab-nas',
-    summary: ['A small, self-administered home server built from hardware that was about to be thrown out.'],
+    summary: [
+      'A Dell Inspiron 15-3567 repurposed as a headless Ubuntu Server. Jellyfin streams media locally, Samba provides LAN file sharing, and SSH supports remote administration.',
+    ],
     sections: [
       {
         type: 'figure',
@@ -439,19 +445,9 @@ export const projects: Project[] = [
         type: 'notes',
         heading: 'Project details',
         items: [
-          'Repurposed decommissioned hardware as a production home server running Ubuntu Server LTS, self-hosting Jellyfin for local media delivery and Samba for network-attached storage across all devices.',
-          'Administered the full stack via CLI: service management, file permissions, storage configuration, and network-level DNS filtering via Pi-hole on a dedicated Raspberry Pi.',
-        ],
-      },
-      {
-        type: 'mounts',
-        items: [
-          {
-            label: 'Photo: Raspberry Pi home lab',
-            alt: 'Photo of the Raspberry Pi home lab',
-            aspect: '4 / 3',
-            tilt: 0.8,
-          },
+          'The server uses a Dell Inspiron 15-3567 with an Intel Core i3-6006U, 12 GB RAM, and 500 GB storage, running Ubuntu Server 24.04 LTS.',
+          'Jellyfin streams media over the local network. Samba exposes the server storage as a share that can be mounted from Windows and other devices.',
+          'The system runs headlessly. SSH enables remote administration, while hostname-based access makes the server reachable on the local network.',
         ],
       },
     ],
@@ -521,14 +517,14 @@ export const figureText = {
     thresholdValue: 20,
   },
   homelab: {
-    hardware: 'Repurposed hardware',
+    hardware: 'Dell Inspiron 15-3567 · i3-6006U · 12 GB RAM · 500 GB',
     services: [
-      { key: 'ubuntu', label: 'Ubuntu Server LTS', role: 'Base operating system for the home server, administered via CLI.' },
-      { key: 'samba', label: 'Samba', role: 'Network-attached storage across all devices.' },
-      { key: 'jellyfin', label: 'Jellyfin', role: 'Self-hosted local media delivery.' },
-      { key: 'pihole', label: 'Pi-hole', role: 'Network-level DNS filtering on a dedicated Raspberry Pi.' },
+      { key: 'ubuntu', label: 'Ubuntu Server 24.04 LTS', role: 'Base operating system for the headless home server.' },
+      { key: 'samba', label: 'Samba', role: 'LAN file sharing for storage access across devices.' },
+      { key: 'jellyfin', label: 'Jellyfin', role: 'Local media streaming server.' },
+      { key: 'ssh', label: 'SSH', role: 'Remote administration over the local network.' },
     ],
-    pi: 'Raspberry Pi',
+    access: 'Headless · hostname-based access',
     hint: 'Hover or focus a service',
   },
 }

@@ -7,7 +7,7 @@ import { figureText } from '@/data/content'
 
 const t = figureText.homelab
 type Key = (typeof t.services)[number]['key']
-const order: Key[] = ['ubuntu', 'samba', 'jellyfin', 'pihole']
+const order: Key[] = ['ubuntu', 'samba', 'jellyfin', 'ssh']
 const service = (key: Key) => t.services.find((s) => s.key === key)!
 
 export function HomelabFigure() {
@@ -68,9 +68,9 @@ export function HomelabFigure() {
           </div>
         </div>
         <div className="flex flex-col gap-2">
-          <Block k="pihole" />
+          <Block k="ssh" />
           <div className="placeholder-hatch border border-dashed border-forest/50 px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-forest">
-            {t.pi}
+            {t.access}
           </div>
         </div>
       </div>

@@ -5,8 +5,7 @@ import type { Project } from '@/data/content'
 import { GhostNumeral } from './devices'
 import { PlateMini } from './plate-mini'
 
-export function WorkRow({ project, index }: { project: Project; index: number }) {
-  const flipped = index % 2 === 1
+export function WorkRow({ project }: { project: Project }) {
   return (
     <li className="border-t border-paper-border last:border-b">
       <Link
@@ -15,10 +14,7 @@ export function WorkRow({ project, index }: { project: Project; index: number })
       >
         <GhostNumeral
           className={cn(
-            'top-1/2 -translate-y-1/2 text-[8rem] group-hover:opacity-[0.13] group-focus-visible:opacity-[0.13] md:text-[13rem]',
-            flipped
-              ? 'right-0 group-hover:-translate-x-3 md:right-[2%]'
-              : 'right-0 group-hover:translate-x-3 md:left-[-1%] md:right-auto',
+            'top-1/2 -translate-y-1/2 text-[8rem] group-hover:opacity-[0.13] group-focus-visible:opacity-[0.13] right-0 group-hover:translate-x-3 md:left-[-1%] md:right-auto md:text-[13rem]',
           )}
         >
           {project.number}
@@ -26,8 +22,7 @@ export function WorkRow({ project, index }: { project: Project; index: number })
 
         <div
           className={cn(
-            'relative flex flex-col gap-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5 motion-reduce:group-hover:translate-x-0 md:col-span-8',
-            flipped ? 'md:col-start-5' : 'md:col-start-2',
+            'relative flex flex-col gap-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5 motion-reduce:group-hover:translate-x-0 md:col-span-8 md:col-start-2',
           )}
         >
           <p className="label-mono flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -39,6 +34,17 @@ export function WorkRow({ project, index }: { project: Project; index: number })
             <span className="link-underline-grow">{project.title}</span>
           </h3>
           <p className="max-w-xl text-pretty text-xl leading-relaxed text-ink">{project.description}</p>
+          {project.resultChips && (
+            <div className="flex flex-col items-start gap-2">
+              <ul className="flex flex-wrap gap-2">
+                {project.resultChips.map((chip) => (
+                  <li key={chip} className="border border-forest/45 px-2.5 py-1.5 font-mono text-sm text-forest">
+                    {chip}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <ul className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[13px] text-forest">
               {project.tags.map((tag) => (
@@ -59,8 +65,7 @@ export function WorkRow({ project, index }: { project: Project; index: number })
 
         <div
           className={cn(
-            'relative hidden md:col-span-3 md:row-start-1 md:block',
-            flipped ? 'md:col-start-1' : 'md:col-start-10',
+            'relative hidden md:col-span-3 md:row-start-1 md:col-start-10 md:block',
           )}
         >
           <PlateMini

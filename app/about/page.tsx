@@ -26,7 +26,7 @@ export default function AboutPage() {
           <p className="max-w-xl text-pretty font-serif text-2xl leading-snug text-cedar md:text-[1.75rem]">{about.closing}</p>
           <div className="flex flex-wrap items-center gap-3">
             <SpecimenLabel>{site.location}</SpecimenLabel>
-            <SpecimenLabel>{site.coordinates}</SpecimenLabel>
+            <SpecimenLabel title="Yes, that's Pune.">{site.coordinates}</SpecimenLabel>
           </div>
         </div>
         <div className="flex flex-col items-center gap-6 lg:col-span-4 lg:col-start-9">
@@ -41,7 +41,7 @@ export default function AboutPage() {
         </div>
       </header>
 
-      <section data-waypoint="01" aria-label="Entries" className="mt-12 grid gap-0 lg:grid-cols-12">
+      <section data-waypoint="01" aria-label="About" className="mt-12 grid gap-0 lg:grid-cols-12">
         <ol className="lg:col-span-8">
           {entries.map((e) => (
             <Reveal key={e.label}>

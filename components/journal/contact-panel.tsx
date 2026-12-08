@@ -38,7 +38,7 @@ export function SayHelloButton({ className, children }: { className?: string; ch
   )
 }
 
-export function ContactProvider({ children }: { children: ReactNode }) {
+export function ContactProvider({ children, buildYear }: { children: ReactNode; buildYear: number }) {
   const [isOpen, setIsOpen] = useState(false)
   const triggerRef = useRef<HTMLElement | null>(null)
 
@@ -55,12 +55,12 @@ export function ContactProvider({ children }: { children: ReactNode }) {
   return (
     <ContactContext.Provider value={{ open }}>
       {children}
-      <AnimatePresence>{isOpen && <Panel onClose={close} />}</AnimatePresence>
+      <AnimatePresence>{isOpen && <Panel onClose={close} buildYear={buildYear} />}</AnimatePresence>
     </ContactContext.Provider>
   )
 }
 
-function Panel({ onClose }: { onClose: () => void }) {
+function Panel({ onClose, buildYear }: { onClose: () => void; buildYear: number }) {
   const reduce = useReducedMotion()
   const panelRef = useRef<HTMLDivElement>(null)
   const [copied, setCopied] = useState(false)
@@ -136,7 +136,7 @@ function Panel({ onClose }: { onClose: () => void }) {
         transition={{ duration: 0.35, ease: [0.22, 0.61, 0.36, 1] }}
       >
         <div className="flex items-start justify-between gap-6">
-          <p className="label-mono">{site.entry}</p>
+          <p className="font-mono text-xs text-forest/70">© {buildYear}</p>
           <button
             type="button"
             onClick={onClose}

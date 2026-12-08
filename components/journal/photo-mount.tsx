@@ -17,9 +17,8 @@ export function PhotoMount({ item, className, sizes = '(min-width: 1024px) 760px
         {item.src ? (
           <Image src={item.src} alt={item.alt} fill sizes={sizes} className="object-contain mix-blend-multiply" />
         ) : (
-          <div role="img" aria-label={`${item.alt} (placeholder)`} className="placeholder-hatch absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center">
+          <div role="img" aria-label={item.alt} className="placeholder-hatch absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center">
             <span className="label-mono">{item.label}</span>
-            <span className="font-mono text-xs text-forest/80">Replace in data/content.ts</span>
           </div>
         )}
       </div>

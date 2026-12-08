@@ -209,8 +209,7 @@ export function PlateZero({ className }: { className?: string }) {
     <svg
       viewBox="0 0 320 420"
       className={`text-forest ${className ?? ''}`}
-      role="img"
-      aria-label="Line drawing of a fern frond rising above a bed of moss"
+      aria-hidden="true"
     >
       <Fern seed={9} fronds={17} box={{ x: 56, y: 4, width: 210, height: 382 }} />
       <Fern seed={21} fronds={10} box={{ x: 10, y: 190, width: 92, height: 168 }} />

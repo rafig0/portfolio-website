@@ -46,11 +46,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const buildYear = new Date().getFullYear()
+
   return (
     <html lang="en" className={`${newsreader.variable} ${sourceSans.variable} ${plexMono.variable}`}>
       <body className="antialiased">
         <PaperSurface />
-        <ContactProvider>
+        <ContactProvider buildYear={buildYear}>
           <a
             href="#main"
             className="label-mono sr-only z-50 bg-sheet px-3 py-2 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -59,10 +61,10 @@ export default function RootLayout({
           </a>
           <SiteHeader />
           <ScrollTrail />
-          <main id="main" className="relative">
+          <main id="main" className="relative overflow-x-clip">
             {children}
           </main>
-          <SiteFooter />
+          <SiteFooter buildYear={buildYear} />
         </ContactProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

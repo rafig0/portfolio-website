@@ -1,8 +1,9 @@
 import { cn } from '@/lib/utils'
 
-export function SpecimenLabel({ children, className }: { children: React.ReactNode; className?: string }) {
+export function SpecimenLabel({ children, className, title }: { children: React.ReactNode; className?: string; title?: string }) {
   return (
     <span
+      title={title}
       className={cn(
         'label-mono inline-flex items-center border border-forest/45 px-2 py-1.5 text-xs',
         className,

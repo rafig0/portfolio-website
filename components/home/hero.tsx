@@ -60,10 +60,10 @@ export function Hero() {
             <PlateZero className="w-full" />
             <figcaption className="flex w-full flex-wrap items-center justify-between gap-3 border-t border-paper-border pt-3">
               <span className="flex flex-col gap-1.5">
-                <span className="label-mono">{home.plateCaption}</span>
-                <span className="font-serif text-sm italic text-cedar">{home.plateSubcaption}</span>
+                <span className="label-mono">{home.illustrationCaption}</span>
+                <span className="font-serif text-sm italic text-cedar">{home.illustrationSubcaption}</span>
               </span>
-              <SpecimenLabel>{site.coordinates}</SpecimenLabel>
+              <SpecimenLabel title="Yes, that's Pune.">{site.coordinates}</SpecimenLabel>
             </figcaption>
           </figure>
         </Reveal>

@@ -27,7 +27,7 @@ export function WorkIndex() {
       {visible.length > 0 ? (
         <ol>
           {visible.map((project) => (
-            <WorkRow key={project.slug} project={project} index={projects.indexOf(project)} />
+            <WorkRow key={project.slug} project={project} />
           ))}
         </ol>
       ) : (
