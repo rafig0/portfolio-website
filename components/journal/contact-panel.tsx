@@ -175,7 +175,7 @@ function Panel({ onClose }: { onClose: () => void }) {
         <button
           type="button"
           onClick={copy}
-          className="mt-8 inline-flex items-center gap-2 self-start border border-forest px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-cedar transition-colors hover:bg-sage-pale"
+          className="mt-8 inline-flex items-center gap-2 self-start border border-forest px-4 py-2.5 font-mono text-[13px] uppercase tracking-[0.14em] text-cedar transition-colors hover:bg-sage-pale"
         >
           {copied ? <Check size={16} strokeWidth={1.5} aria-hidden /> : <Copy size={16} strokeWidth={1.5} aria-hidden />}
           {copied ? contact.copiedLabel : contact.copyLabel}

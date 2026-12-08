@@ -49,7 +49,7 @@ export function SegmentedControl<K extends string>({
             onClick={() => onChange(option.key)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(
-              'px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors',
+              'px-3.5 py-2 font-mono text-[13px] uppercase tracking-[0.12em] transition-colors',
               i > 0 && 'border-l border-forest/60',
               checked ? 'bg-cedar text-paper' : 'text-cedar hover:bg-sage-pale',
             )}
@@ -80,7 +80,7 @@ export function ToggleSwitch({
       type="button"
       aria-pressed={pressed}
       onClick={() => onChange(!pressed)}
-      className="inline-flex items-center gap-3 self-start border border-forest/60 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-cedar transition-colors hover:bg-sage-pale"
+      className="inline-flex items-center gap-3 self-start border border-forest/60 px-3.5 py-2 font-mono text-[13px] uppercase tracking-[0.12em] text-cedar transition-colors hover:bg-sage-pale"
     >
       <span>{label}</span>
       <span aria-hidden="true" className={cn('relative h-3.5 w-7 border border-cedar transition-colors', pressed ? 'bg-cedar' : 'bg-transparent')}>

@@ -19,13 +19,13 @@ export function PhotoMount({ item, className, sizes = '(min-width: 1024px) 760px
         ) : (
           <div role="img" aria-label={`${item.alt} (placeholder)`} className="placeholder-hatch absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center">
             <span className="label-mono">{item.label}</span>
-            <span className="font-mono text-[10px] text-forest/80">Replace in data/content.ts</span>
+            <span className="font-mono text-xs text-forest/80">Replace in data/content.ts</span>
           </div>
         )}
       </div>
       <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         {item.src && <span className="label-mono">{item.label}</span>}
-        {item.caption && <span className="font-mono text-xs leading-relaxed text-cedar">{item.caption}</span>}
+        {item.caption && <span className="font-mono text-[13px] leading-relaxed text-cedar">{item.caption}</span>}
       </figcaption>
     </figure>
   )

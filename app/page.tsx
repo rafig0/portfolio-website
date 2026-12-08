@@ -1,5 +1,5 @@
 import { Hero } from '@/components/home/hero'
-import { Certifications, Closing, ExperienceLedger, FieldGuide, MossDivider, SelectedWork } from '@/components/home/sections'
+import { Certifications, Closing, ExperienceLedger, SelectedWork } from '@/components/home/sections'
 
 export default function HomePage() {
   return (
@@ -7,8 +7,6 @@ export default function HomePage() {
       <Hero />
       <SelectedWork />
       <ExperienceLedger />
-      <MossDivider />
-      <FieldGuide />
       <Certifications />
       <Closing />
     </>

@@ -4,7 +4,7 @@ export function SpecimenLabel({ children, className }: { children: React.ReactNo
   return (
     <span
       className={cn(
-        'label-mono inline-flex items-center border border-forest/45 px-2 py-1.5 text-[10.5px]',
+        'label-mono inline-flex items-center border border-forest/45 px-2 py-1.5 text-xs',
         className,
       )}
     >

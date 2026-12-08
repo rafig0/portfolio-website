@@ -74,7 +74,7 @@ export function ScrollTrail() {
                 reached ? 'border-forest bg-forest' : 'border-sage bg-paper'
               }`}
             />
-            <span className={`font-mono text-[9px] tracking-[0.1em] ${reached ? 'text-forest' : 'text-sage'}`}>{wp.label}</span>
+            <span className={`font-mono text-xs tracking-[0.1em] ${reached ? 'text-forest' : 'text-sage'}`}>{wp.label}</span>
           </span>
         )
       })}

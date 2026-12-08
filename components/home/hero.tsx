@@ -55,7 +55,7 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.25} className="lg:col-span-3">
+        <Reveal delay={0.25} className="hidden lg:col-span-3 lg:block">
           <figure className="mx-auto flex max-w-[20rem] flex-col items-start gap-4 lg:ml-auto">
             <PlateZero className="w-full" />
             <figcaption className="flex w-full flex-wrap items-center justify-between gap-3 border-t border-paper-border pt-3">

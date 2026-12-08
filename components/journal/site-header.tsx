@@ -32,14 +32,14 @@ export function SiteHeader() {
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
               className={cn(
-                'font-mono text-xs uppercase tracking-[0.14em] text-cedar',
+                'font-mono text-[13px] uppercase tracking-[0.14em] text-cedar',
                 isActive(item.href) ? 'link-underline' : 'link-underline-grow',
               )}
             >
               {item.label}
             </Link>
           ))}
-          <SayHelloButton className="border border-cedar px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-cedar transition-colors hover:bg-cedar hover:text-paper" />
+          <SayHelloButton className="border border-cedar px-3.5 py-2 font-mono text-[13px] uppercase tracking-[0.14em] text-cedar transition-colors hover:bg-cedar hover:text-paper" />
         </nav>
 
         <button
@@ -69,7 +69,7 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <SayHelloButton className="mt-5 border border-cedar px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-cedar" />
+          <SayHelloButton className="mt-5 border border-cedar px-4 py-2.5 font-mono text-[13px] uppercase tracking-[0.14em] text-cedar" />
         </nav>
       )}
     </header>

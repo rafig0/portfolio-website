@@ -1,8 +1,10 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { animate, useReducedMotion } from 'motion/react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { figureText } from '@/data/content'
 import { SegmentedControl } from './segmented-control'
+import { useScrollDownInView } from './use-scroll-down-in-view'
 
 const t = figureText.skeleton
 type View = (typeof t.views)[number]['key']
@@ -43,17 +45,42 @@ function poseAt(p: number): Pose {
 }
 
 export function SkeletonFigure() {
+  const ref = useRef<HTMLDivElement>(null)
+  const shouldAnimate = useScrollDownInView(ref, 0.4)
+  const reduce = useReducedMotion()
   const [view, setView] = useState<View>('camera')
   const [fall, setFall] = useState(0)
+  const touched = useRef(false)
+  const stopAuto = useRef<() => void>(() => {})
   const sliderId = useId()
   const pose = poseAt(fall / 100)
+
+  useEffect(() => {
+    if (!shouldAnimate || touched.current) return
+    if (reduce) {
+      setFall(100)
+      return
+    }
+
+    const controls = animate(0, 100, {
+      duration: 3.2,
+      ease: 'easeInOut',
+      onUpdate: (value) => setFall(Math.round(value)),
+    })
+    stopAuto.current = () => controls.stop()
+
+    return () => {
+      controls.stop()
+      stopAuto.current = () => {}
+    }
+  }, [shouldAnimate, reduce])
 
   const hip = [(pose.lHip[0] + pose.rHip[0]) / 2, (pose.lHip[1] + pose.rHip[1]) / 2]
   const torsoAngle = Math.round(Math.abs((Math.atan2(pose.neck[0] - hip[0], hip[1] - pose.neck[1]) * 180) / Math.PI))
   const camera = view === 'camera'
 
   return (
-    <div className="flex flex-col gap-6">
+    <div ref={ref} className="flex flex-col gap-6">
       <SegmentedControl label="View" options={t.views} value={view} onChange={setView} />
       <div className="grid gap-6 md:grid-cols-[1fr_14rem] md:items-end">
         <svg
@@ -72,7 +99,7 @@ export function SkeletonFigure() {
               </g>
               <circle cx={pose.head[0]} cy={pose.head[1]} r={19} fill="var(--sage)" fillOpacity={0.4} />
               <circle cx={pose.head[0]} cy={pose.head[1]} r={13} fill="var(--sheet)" stroke="var(--forest)" strokeDasharray="2 2" />
-              <text x={pose.head[0]} y={pose.head[1] + 3} textAnchor="middle" className="fill-forest font-mono text-[7px]">
+              <text x={pose.head[0]} y={pose.head[1] + 3} textAnchor="middle" className="fill-forest font-mono text-xs">
                 {t.face}
               </text>
             </g>
@@ -88,7 +115,7 @@ export function SkeletonFigure() {
             <circle key={j} cx={pose[j][0]} cy={pose[j][1]} r={j === 'head' ? 4 : 3} fill="var(--forest)" stroke="var(--sheet)" strokeWidth={1} />
           ))}
           {!camera && (
-            <text x={12} y={20} className="fill-forest font-mono text-[9px] uppercase tracking-[0.12em]">
+            <text x={12} y={20} className="fill-forest font-mono text-xs uppercase tracking-[0.12em]">
               {t.stored}
             </text>
           )}
@@ -104,15 +131,23 @@ export function SkeletonFigure() {
             min={0}
             max={100}
             value={fall}
-            onChange={(e) => setFall(Number(e.target.value))}
+            onPointerDown={() => {
+              touched.current = true
+              stopAuto.current()
+            }}
+            onChange={(e) => {
+              touched.current = true
+              stopAuto.current()
+              setFall(Number(e.target.value))
+            }}
             className="w-full accent-[var(--forest)]"
             aria-valuetext={`${fall}% toward falling`}
           />
-          <div className="flex justify-between font-mono text-[10.5px] text-forest">
+          <div className="flex justify-between font-mono text-xs text-forest">
             <span>{t.standing}</span>
             <span>{t.falling}</span>
           </div>
-          <p className="border-t border-paper-border pt-3 font-mono text-xs text-cedar">
+          <p className="border-t border-paper-border pt-3 font-mono text-[13px] text-cedar">
             Torso from vertical: <span className="tabular-nums">{torsoAngle}°</span>
           </p>
         </div>

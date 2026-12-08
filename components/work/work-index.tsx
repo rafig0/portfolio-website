@@ -13,10 +13,16 @@ export function WorkIndex() {
   const visible = projects.filter((p) => filter === 'All' || p.category === filter)
 
   return (
-    <div className="flex flex-col gap-10">
-      <SegmentedControl label="Filter plates by category" options={options} value={filter} onChange={setFilter} />
+    <div className="flex flex-col gap-8">
+      <SegmentedControl
+        label="Filter projects by category"
+        options={options}
+        value={filter}
+        onChange={setFilter}
+        className="flex-nowrap [&>button]:px-2 [&>button]:tracking-[0.08em] max-[359px]:[&>button]:px-1 max-[359px]:[&>button]:text-[12px] max-[359px]:[&>button]:tracking-[0.04em]"
+      />
       <p className="sr-only" aria-live="polite">
-        {visible.length} plates shown
+        {visible.length} projects shown
       </p>
       {visible.length > 0 ? (
         <ol>
@@ -25,7 +31,7 @@ export function WorkIndex() {
           ))}
         </ol>
       ) : (
-        <p className="font-mono text-sm text-forest">{workIndex.empty}</p>
+        <p className="font-mono text-[15px] text-forest">{workIndex.empty}</p>
       )}
     </div>
   )

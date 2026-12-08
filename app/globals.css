@@ -89,7 +89,7 @@
 
 @layer components {
   .label-mono {
-    @apply font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-forest;
+    @apply font-mono text-sm font-medium uppercase leading-tight tracking-[0.12em] text-forest;
   }
 
   .link-underline {
@@ -157,4 +157,13 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+.font-mono:not(.label-mono):not(svg *) {
+  font-weight: 500;
+}
+
+.font-mono.text-xs:not(.label-mono):not(svg *),
+.font-mono.text-\[13px\]:not(.label-mono):not(svg *) {
+  font-size: 0.875rem;
 }

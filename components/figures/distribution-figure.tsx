@@ -30,16 +30,16 @@ export function DistributionFigure() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <SegmentedControl label="Distribution model" options={t.modes} value={mode} onChange={setMode} />
-        <p className="font-mono text-xs text-cedar" aria-live="polite">
+        <p className="font-mono text-[13px] text-cedar" aria-live="polite">
           {t.wanLabel}: <span className="text-base">{wan.length}</span>
         </p>
       </div>
-      <div className="overflow-x-auto">
-        <svg viewBox="0 0 640 340" className="min-w-[480px]" role="img" aria-label={`${peer ? 'Master / Follower' : 'Server-pull'} diagram with ${wan.length} WAN transfers.`}>
+      <div className="w-full min-w-0">
+        <svg viewBox="0 0 640 340" className="block h-auto w-full" role="img" aria-label={`${peer ? 'Master / Follower' : 'Server-pull'} diagram with ${wan.length} WAN transfers.`}>
           {subnets.map((s) => (
             <g key={s.label}>
               <rect x={s.x} y={170} width={280} height={156} fill="none" stroke="var(--rain)" strokeDasharray="4 5" />
-              <text x={s.x + 10} y={188} className="fill-forest font-mono text-[10px] uppercase tracking-[0.12em]">
+              <text x={s.x + 10} y={188} className="fill-forest font-mono text-[18px] uppercase tracking-[0.12em] sm:text-[10px]">
                 {t.subnet} {s.label}
               </text>
             </g>
@@ -84,25 +84,25 @@ export function DistributionFigure() {
                 fill="var(--earth)"
                 initial={{ x: a.x - 3.5, y: a.y + 10, opacity: 0 }}
                 animate={{ x: b.x - 3.5, y: b.y - 12, opacity: [0, 1, 1, 0] }}
-                transition={{ duration: 0.9, delay, ease: 'easeInOut' }}
+                transition={{ duration: 1.4, delay, repeat: Infinity, repeatDelay: 0.35, ease: 'linear' }}
               />
             ))}
 
-          <rect x={server.x - 52} y={server.y - 22} width={104} height={36} fill="var(--sheet)" stroke="var(--cedar)" strokeWidth={1.25} />
-          <text x={server.x} y={server.y} textAnchor="middle" className="fill-cedar font-mono text-[11px]">
+          <rect x={server.x - 70} y={server.y - 22} width={140} height={36} fill="var(--sheet)" stroke="var(--cedar)" strokeWidth={1.25} />
+          <text x={server.x} y={server.y} textAnchor="middle" className="fill-cedar font-mono text-[20px] sm:text-[11px]">
             {t.server}
           </text>
 
           {subnets.map((s) => (
             <g key={`n-${s.label}`}>
               <circle cx={s.master.x} cy={s.master.y} r={8} fill={peer ? 'var(--cedar)' : 'var(--sheet)'} stroke="var(--cedar)" strokeWidth={1.25} />
-              <text x={s.master.x + 14} y={s.master.y + 4} className="fill-cedar font-mono text-[10px]">
+              <text x={s.master.x + 14} y={s.master.y + 4} className="fill-cedar font-mono text-[18px] sm:text-[10px]">
                 {peer ? t.master : t.endpoint}
               </text>
-              {s.followers.map((f) => (
+              {s.followers.map((f, index) => (
                 <g key={`${f.x}-${f.y}`}>
                   <circle cx={f.x} cy={f.y} r={7} fill="var(--sheet)" stroke="var(--cedar)" strokeWidth={1.25} />
-                  <text x={f.x} y={f.y + 22} textAnchor="middle" className="fill-forest font-mono text-[9.5px]">
+                  <text x={f.x} y={f.y + (index % 2 === 0 ? -17 : 28)} textAnchor="middle" className="fill-forest font-mono text-[17px] sm:text-[9.5px]">
                     {peer ? t.follower : t.endpoint}
                   </text>
                 </g>

@@ -43,7 +43,7 @@ export function HomelabFigure() {
         )}
       >
         <span className="text-base text-cedar">{service(k).label}</span>
-        <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-forest">
+        <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-forest">
           <span
             className={cn('block size-2 rounded-full border transition-colors duration-300', on ? 'border-forest bg-forest' : 'border-sage bg-transparent')}
             aria-hidden="true"
@@ -63,13 +63,13 @@ export function HomelabFigure() {
             <Block k="jellyfin" />
           </div>
           <Block k="ubuntu" />
-          <div className="placeholder-hatch border border-dashed border-forest/50 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-forest">
+          <div className="placeholder-hatch border border-dashed border-forest/50 px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-forest">
             {t.hardware}
           </div>
         </div>
         <div className="flex flex-col gap-2">
           <Block k="pihole" />
-          <div className="placeholder-hatch border border-dashed border-forest/50 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-forest">
+          <div className="placeholder-hatch border border-dashed border-forest/50 px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-forest">
             {t.pi}
           </div>
         </div>
@@ -81,7 +81,7 @@ export function HomelabFigure() {
             {service(active).role}
           </>
         ) : (
-          <span className="font-mono text-xs text-forest">{t.hint}</span>
+          <span className="text-lg text-forest">{t.hint}</span>
         )}
       </p>
     </div>

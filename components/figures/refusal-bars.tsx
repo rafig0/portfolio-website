@@ -50,8 +50,8 @@ export function RefusalBarsFigure() {
           return (
             <div key={metric.key} className="grid gap-2 sm:grid-cols-[11rem_1fr_4.5rem] sm:items-center sm:gap-5">
               <dt className="flex flex-col gap-1">
-                <span className="text-base text-ink">{metric.label}</span>
-                <span className="font-mono text-[10.5px] text-forest">{metric.hint}</span>
+                <span className="text-lg text-ink">{metric.label}</span>
+                <span className="font-mono text-xs text-forest">{metric.hint}</span>
               </dt>
               <div className="relative h-5 border-b border-paper-border" aria-hidden="true">
                 <motion.div
@@ -75,7 +75,7 @@ export function RefusalBarsFigure() {
           )
         })}
       </dl>
-      <p className="flex items-center gap-2 font-mono text-[10.5px] text-forest">
+      <p className="flex items-center gap-2 font-mono text-xs text-forest">
         <span aria-hidden="true" className="inline-block h-3 w-px bg-earth" />
         {t.baselineTick}
       </p>

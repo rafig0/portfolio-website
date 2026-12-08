@@ -39,7 +39,6 @@ export type Section =
 export type Project = {
   slug: string
   number: string
-  plate: string
   title: string
   category: Category
   categoryLabel: string
@@ -55,7 +54,7 @@ export type Project = {
 
 export const site = {
   name: 'Siddhanth Panikar',
-  title: 'Siddhanth Panikar — Field journal',
+  title: 'Siddhanth Panikar — Portfolio',
   description:
     'Siddhanth Panikar is a Computer Science (AI & ML) student in Pune, India, studying how language models behave and building the systems and hardware they run on.',
   coordinates: '18.52°N 73.86°E',
@@ -82,7 +81,7 @@ export const nav = [
 ]
 
 export const home = {
-  eyebrow: ['Field journal', 'Pune, India', 'AI & ML student'],
+  eyebrow: ['Portfolio', 'Pune, India', 'AI & ML student'],
   headlineLines: [
     'I take things apart to see',
     'how they work: language models,',
@@ -92,14 +91,12 @@ export const home = {
     "I'm Siddhanth, a Computer Science (AI & ML) student. I study how models behave, and I build the systems and hardware they run on.",
   primaryCta: { label: 'See the work', href: '/work' },
   secondaryCta: { label: 'GitHub', href: 'https://github.com/rafig0' },
-  plateCaption: 'Plate 0',
-  plateSubcaption: 'Fern, moss — drawn for this journal',
+  illustrationCaption: 'Botanical illustration',
+  illustrationSubcaption: 'Fern and moss',
   selectedWorkLabel: 'Selected work',
-  selectedWorkHeading: 'Five plates',
+  selectedWorkHeading: 'Five projects',
   experienceLabel: 'Ledger',
   experienceHeading: 'Experience',
-  fieldGuideLabel: 'Index',
-  fieldGuideHeading: 'Field guide',
   certificationsLabel: 'Certifications',
   closingLabel: 'Correspondence',
   closingHeading: 'Working on something in this space?',
@@ -128,45 +125,6 @@ export const experience = [
   },
 ]
 
-export const fieldGuide = [
-  {
-    group: 'ML & research',
-    items: [
-      'Python (NumPy, Pandas, Scikit-learn)',
-      'LoRA fine-tuning (PEFT)',
-      'Activation analysis and hook interventions',
-      'Model evaluation (MMLU, GSM8K, XSTest)',
-      'MediaPipe Pose',
-    ],
-  },
-  {
-    group: 'Systems & DevOps',
-    items: [
-      'Docker',
-      'Docker Compose',
-      'SSH',
-      'Nginx',
-      'Linux server administration',
-      'Shell scripting',
-      'Ubuntu Server LTS',
-      'Samba',
-      'Pi-hole',
-    ],
-  },
-  {
-    group: 'Embedded & IoT',
-    items: ['Arduino', 'ESP32', 'Raspberry Pi', 'Load cells', 'PlatformIO', 'Embedded C/C++'],
-  },
-  {
-    group: 'Languages',
-    items: ['Python', 'C/C++', 'Java', 'JavaScript', 'Go', 'Bash', 'SQL'],
-  },
-  {
-    group: 'Data & tools',
-    items: ['PostgreSQL', 'SQLite', 'Git'],
-  },
-]
-
 export const certifications = [
   { name: 'Red Hat System Administration I', issuer: 'RH124' },
   { name: 'Foundations of Cybersecurity', issuer: 'Google' },
@@ -175,8 +133,8 @@ export const certifications = [
 
 export const workIndex = {
   label: 'Work',
-  heading: 'Plates I – V',
-  intro: 'Each project is documented as a plate: a figure, field notes and what is still unknown.',
+  heading: 'Projects 1–5',
+  intro: 'Each project is documented with a figure, project details and open questions.',
   filters: ['All', 'Research', 'Systems', 'Embedded'] as const,
   alsoLabel: 'Also on GitHub:',
   also: [
@@ -186,13 +144,13 @@ export const workIndex = {
       href: 'https://github.com/rafig0/Ultrasonic-Motion-Light-and-Distance-Estimator',
     },
   ],
-  empty: 'No plates in this category yet.',
+  empty: 'No projects in this category yet.',
 }
 
 export const caseStudyLabels = {
-  back: 'All plates',
+  back: 'All projects',
   github: 'View on GitHub',
-  next: 'Next plate',
+  next: 'Next project',
   stack: 'Stack',
   role: 'Role',
   illustrative: 'Fig., illustrative',
@@ -221,20 +179,19 @@ export const about = {
     aspect: '4 / 5',
     tilt: -1,
   } satisfies MountItem,
-  plateCaption: 'Plate VI',
-  plateSubcaption: 'Cedar sprig',
+  illustrationCaption: 'Botanical illustration',
+  illustrationSubcaption: 'Cedar sprig',
 }
 
 export const footer = {
   colophon: 'Set in Newsreader, Source Sans 3 and IBM Plex Mono.',
-  note: 'Kept as a field journal.',
+  note: 'A portfolio of projects and interests.',
 }
 
 export const projects: Project[] = [
   {
     slug: 'refusal-autopsy',
     number: '01',
-    plate: 'I',
     title: 'Refusal Autopsy',
     category: 'Research',
     categoryLabel: 'Research / Interpretability',
@@ -350,7 +307,6 @@ export const projects: Project[] = [
   {
     slug: 'accops-cms',
     number: '02',
-    plate: 'II',
     title: 'Peer-assisted distribution for Accops CMS',
     category: 'Systems',
     categoryLabel: 'Systems / Distribution',
@@ -375,7 +331,7 @@ export const projects: Project[] = [
       },
       {
         type: 'notes',
-        heading: 'Field notes',
+        heading: 'Project details',
         items: [
           'Contributed to a peer-assisted software distribution system for Accops CMS, redesigning package delivery from a centralized server-pull model to a subnet-local Master/Follower architecture, eliminating redundant WAN transfers across endpoints.',
           'Containerized and deployed a four-service CMS stack (frontend, web, backend server, and PostgreSQL) using Docker on a production server, executing iterative builds across multiple deployment cycles and administering the full environment remotely over SSH.',
@@ -389,7 +345,6 @@ export const projects: Project[] = [
   {
     slug: 'fall-detection',
     number: '03',
-    plate: 'III',
     title: 'Privacy-Preserving Fall Detection',
     category: 'Research',
     categoryLabel: 'Research / Computer vision',
@@ -422,7 +377,6 @@ export const projects: Project[] = [
   {
     slug: 'iv-bag-monitor',
     number: '04',
-    plate: 'IV',
     title: 'IV Bag Monitoring & Alert System',
     category: 'Embedded',
     categoryLabel: 'Embedded / Healthcare',
@@ -446,7 +400,7 @@ export const projects: Project[] = [
       },
       {
         type: 'notes',
-        heading: 'Field notes',
+        heading: 'Project details',
         items: [
           'Engineered a weight-based IV fluid monitoring system using ESP32 and a load cell, providing continuous real-time fluid level tracking with LCD readout.',
           'Implemented threshold-triggered buzzer alerts to notify medical staff before depletion, removing dependency on manual observation in clinical environments.',
@@ -463,7 +417,6 @@ export const projects: Project[] = [
   {
     slug: 'homelab-nas',
     number: '05',
-    plate: 'V',
     title: 'Home Lab & NAS Server',
     category: 'Systems',
     categoryLabel: 'Systems / Self-hosting',
@@ -484,7 +437,7 @@ export const projects: Project[] = [
       },
       {
         type: 'notes',
-        heading: 'Field notes',
+        heading: 'Project details',
         items: [
           'Repurposed decommissioned hardware as a production home server running Ubuntu Server LTS, self-hosting Jellyfin for local media delivery and Samba for network-attached storage across all devices.',
           'Administered the full stack via CLI: service management, file permissions, storage configuration, and network-level DNS filtering via Pi-hole on a dedicated Raspberry Pi.',

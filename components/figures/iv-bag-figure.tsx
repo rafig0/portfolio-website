@@ -1,9 +1,10 @@
 'use client'
 
-import { animate, motion, useInView, useReducedMotion } from 'motion/react'
+import { animate, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { figureText } from '@/data/content'
+import { useScrollDownInView } from './use-scroll-down-in-view'
 
 const t = figureText.ivBag
 const TOP = 54
@@ -13,7 +14,7 @@ const bagPath = 'M72 40 H188 Q198 40 198 52 L194 196 Q130 234 66 196 L62 52 Q62 
 
 export function IvBagFigure() {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.5 })
+  const shouldAnimate = useScrollDownInView(ref, 0.5)
   const reduce = useReducedMotion()
   const [level, setLevel] = useState(100)
   const [alertCount, setAlertCount] = useState(0)
@@ -25,14 +26,14 @@ export function IvBagFigure() {
   const alert = level < t.thresholdValue
 
   useEffect(() => {
-    if (!inView || touched.current) return
+    if (!shouldAnimate || touched.current) return
     if (reduce) {
-      setLevel(45)
+      setLevel(15)
       return
     }
-    const controls = animate(100, 45, { duration: 1.8, ease: 'easeInOut', onUpdate: (v) => setLevel(Math.round(v)) })
+    const controls = animate(100, 15, { duration: 4.8, ease: 'easeInOut', onUpdate: (v) => setLevel(Math.round(v)) })
     return () => controls.stop()
-  }, [inView, reduce])
+  }, [shouldAnimate, reduce])
 
   useEffect(() => {
     if (alert && !wasAlert.current) setAlertCount((c) => c + 1)
@@ -57,13 +58,13 @@ export function IvBagFigure() {
         </g>
         <path d={bagPath} fill="none" stroke="var(--cedar)" strokeWidth={1.5} />
         <path d={`M58 ${levelY(t.thresholdValue)} H204`} stroke="var(--earth)" strokeWidth={1.25} strokeDasharray="4 4" />
-        <text x={208} y={levelY(t.thresholdValue) + 4} className="fill-cedar font-mono text-[9.5px]">
+        <text x={200} y={levelY(t.thresholdValue) - 10} className="fill-cedar font-mono text-[10px]">
           {t.threshold}
         </text>
         {[80, 60, 40].map((v) => (
           <g key={v}>
             <path d={`M190 ${levelY(v)} h-8`} stroke="var(--sage)" />
-            <text x={176} y={levelY(v) + 3} textAnchor="end" className="fill-forest font-mono text-[8px]">
+            <text x={176} y={levelY(v) + 3} textAnchor="end" className="fill-forest font-mono text-xs">
               {v}
             </text>
           </g>
@@ -112,7 +113,7 @@ export function IvBagFigure() {
             </motion.svg>
             <span className="label-mono">{t.buzzer}</span>
           </div>
-          {alert && <span className="border border-earth px-2 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-cedar">{t.alert}</span>}
+          {alert && <span className="border border-earth px-2 py-1 font-mono text-xs uppercase tracking-[0.14em] text-cedar">{t.alert}</span>}
         </div>
 
         <div className="flex max-w-xs flex-col gap-3">
