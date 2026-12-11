@@ -30,7 +30,7 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="flex flex-col items-center gap-6 lg:col-span-4 lg:col-start-9">
-          <PhotoMount item={about.photo} className="w-full max-w-xs" sizes="320px" />
+          <PhotoMount item={about.photo} className="w-full max-w-xs pb-10 md:pb-12" sizes="320px" showCaption={false} />
           <figure className="flex flex-col items-center gap-2">
             <CedarSprig className="h-32 w-44 text-forest/85" seed={6} />
             <figcaption className="flex flex-col items-center gap-1">

@@ -177,10 +177,11 @@ export const about = {
     date: '2023 – Present',
   },
   closing:
-    'Independently designed and built embedded systems prototypes spanning healthcare monitoring and home automation using Arduino, ESP32, and Raspberry Pi.',
+    'Computer Science (AI & ML) student building practical AI tools, self-hosted systems, and smart hardware prototypes from scratch.',
   photo: {
     label: 'Portrait of Siddhanth Panikar',
     alt: 'Portrait of Siddhanth Panikar',
+    src: '/images/siddhanth.jpg',
     aspect: '4 / 5',
     tilt: -1,
   } satisfies MountItem,

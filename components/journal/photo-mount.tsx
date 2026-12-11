@@ -3,7 +3,17 @@ import type { CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
 import type { MountItem } from '@/data/content'
 
-export function PhotoMount({ item, className, sizes = '(min-width: 1024px) 760px, 100vw' }: { item: MountItem; className?: string; sizes?: string }) {
+export function PhotoMount({
+  item,
+  className,
+  sizes = '(min-width: 1024px) 760px, 100vw',
+  showCaption = true,
+}: {
+  item: MountItem
+  className?: string
+  sizes?: string
+  showCaption?: boolean
+}) {
   const tilt = Math.max(-1.2, Math.min(1.2, item.tilt ?? 0))
   return (
     <figure
@@ -22,10 +32,12 @@ export function PhotoMount({ item, className, sizes = '(min-width: 1024px) 760px
           </div>
         )}
       </div>
-      <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        {item.src && <span className="label-mono">{item.label}</span>}
-        {item.caption && <span className="font-mono text-[13px] leading-relaxed text-cedar">{item.caption}</span>}
-      </figcaption>
+      {showCaption && (
+        <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          {item.src && <span className="label-mono">{item.label}</span>}
+          {item.caption && <span className="font-mono text-[13px] leading-relaxed text-cedar">{item.caption}</span>}
+        </figcaption>
+      )}
     </figure>
   )
 }
